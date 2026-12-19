@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#14281d">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Fraunces:opsz,wght@9..144,600;9..144,800;9..144,900&family=Libre+Franklin:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   /* Layout: label-inspired. Forest ground, mustard + lavender label colors, cream paper. Products are drawn, not photographed. */
   :root{
@@ -389,6 +389,98 @@
   .rv{transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
   .js .rv.pre{opacity:0;transform:translateY(26px)}
   @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}.js .rv.pre{opacity:1;transform:none}}
+
+  /* ===== PURE LEAF REMAKE — same products, same copy, same order flow.
+     Their language: black bar, stacked serif logo, brush-script headlines,
+     tracked caps eyebrows, square outline buttons, material sections
+     (plaster / paper / black marble), centered narrow column, restraint.
+     Better: flavor names + prices stay scannable, contrast stays readable. ===== */
+  :root{--forest:#0a0a0a;--forest2:#141414;--mustard:#c9a227;--lav:#f6f3ee;--cream:#f6f3ee;--ink:#0a0a0a;--muted:#5c5c55;
+    --script:"Caveat",cursive}
+  body{background:#f6f3ee;color:#0a0a0a}
+  .caps{letter-spacing:.24em;font-size:.72rem}
+  /* black header, stacked serif logo */
+  body::before{background:#000}
+  header{background:#000;color:#fff;backdrop-filter:none}
+  .bar{height:72px}
+  .mark .lion{color:#c9a227;width:52px}
+  .mark b{letter-spacing:.18em;font-size:1.15rem}
+  .mark small{color:#fff;letter-spacing:.42em}
+  .bar nav{font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;font-weight:700}
+  .bar nav a{opacity:1} .bar nav a:hover{color:#c9a227}
+  /* square outline buttons everywhere — no pills */
+  .btn{border-radius:0;background:transparent;border:1.5px solid #0a0a0a;color:#0a0a0a;
+    text-transform:uppercase;letter-spacing:.2em;font-size:.82rem;padding:16px 34px;box-shadow:none}
+  .btn:hover{background:#0a0a0a;color:#fff;transform:none}
+  .btn.ghost{border-color:#fff;color:#fff}.btn.ghost:hover{background:#fff;color:#000}
+  .btn.dark{background:#0a0a0a;border-color:#0a0a0a;color:#fff}.btn.dark:hover{background:transparent;color:#0a0a0a}
+  /* hero: sunlit plaster wall, dappled leaf light, marble shelf */
+  .hero{color:#0a0a0a;background:
+    radial-gradient(420px 300px at 82% 18%,rgba(255,250,230,.85),transparent 70%),
+    radial-gradient(300px 220px at 68% 62%,rgba(90,110,60,.20),transparent 70%),
+    radial-gradient(260px 200px at 92% 78%,rgba(90,110,60,.16),transparent 70%),
+    linear-gradient(180deg,#c9bc8f 0,#b7a978 62%,#a99a6b 100%)}
+  .hero::before{background:linear-gradient(180deg,transparent 78%,rgba(246,243,238,.95) 78.2%,#efe9dc 100%)}
+  .hero-in{padding-block:clamp(48px,7vw,84px)}
+  .hero .caps{color:#0a0a0a!important}
+  .hero h1{font-family:var(--script);font-weight:700;font-size:clamp(4.2rem,11vw,8.5rem);line-height:.9;letter-spacing:0}
+  .hero h1 em{color:#123524}
+  .hero .lede{color:#26261f;font-size:1.05rem;max-width:44ch}
+  .step .caps{color:#0a0a0a}
+  .seg{background:transparent;border:1.5px solid #0a0a0a;border-radius:0;padding:0}
+  .seg button{color:#0a0a0a;border-radius:0;text-transform:uppercase;letter-spacing:.16em;font-size:.78rem;padding:13px 18px}
+  .seg button[aria-pressed="true"]{background:#0a0a0a;color:#fff}
+  .chip{border:1.5px solid rgba(10,10,10,.55);background:rgba(246,243,238,.35);color:#0a0a0a;border-radius:0;padding:9px 16px 9px 10px}
+  .chip i{border-radius:0}
+  .chip[aria-pressed="true"]{border-color:#0a0a0a;background:#0a0a0a;color:#fff}
+  .dose{border:1.5px solid rgba(10,10,10,.55);background:rgba(246,243,238,.35);color:#0a0a0a;border-radius:0}
+  .dose .lvl i{background:rgba(10,10,10,.18);border-radius:0}
+  .dose .lvl i.on{background:#123524}
+  .dose[aria-pressed="true"]{border-color:#0a0a0a;background:#0a0a0a;color:#fff}
+  .dose[aria-pressed="true"] .lvl i{background:rgba(255,255,255,.25)}
+  .dose[aria-pressed="true"] .lvl i.on{background:#c9a227}
+  .dose .pr{color:#7a5d10}.dose[aria-pressed="true"] .pr{color:#e3c766}
+  .qty{border:1.5px solid #0a0a0a;border-radius:0}
+  .qty button{color:#0a0a0a}
+  .buy .sum{color:#26261f}.buy .desc{color:#3d3d34}
+  .stage .art{animation:none}
+  /* age gate: black, script, outline buttons */
+  .gate{background:#000;color:#fff}
+  .gate .lion{color:#c9a227}
+  .gate h2{font-family:var(--script);font-weight:700;font-size:clamp(3rem,9vw,4.6rem)}
+  .gate p{color:#cfcbc2}
+  .gate .btn{border-color:#fff;color:#fff}.gate .btn:hover{background:#fff;color:#000}
+  /* order: off-white paper inset in a thick black frame */
+  .order{background:#000;padding-block:clamp(28px,4vw,48px)}
+  .order .wrap{background:#f6f3ee;padding:clamp(36px,6vw,72px) clamp(20px,5vw,64px)}
+  .order h2{font-family:var(--script);font-weight:700;color:#0a0a0a;font-size:clamp(3.4rem,8vw,5.6rem)}
+  .dealstrip{background:#0a0a0a;color:#fff;border-radius:0}
+  .dealstrip b{font-family:var(--script);font-size:1.9rem;color:#e3c766}
+  .bag{background:#fff;border:1px solid #ddd6c6;border-radius:0;box-shadow:none}
+  .line .th{border-radius:0;background:#141414}
+  .bar2{border-radius:0}.bar2 i{background:#123524}
+  .rew-mini{background:#000;border-radius:0}
+  .rm-tiers span{border-radius:0}
+  input,select,textarea{background:#fff;border:1.5px solid #0a0a0a;border-radius:0}
+  .mopt span{border:1.5px solid #0a0a0a;border-radius:0;background:#fff}
+  .mopt input:checked + span{background:#0a0a0a}
+  .pickbox{border:1.5px dashed #0a0a0a;border-radius:0}
+  .earn{background:#000;border-radius:0}
+  /* the gong: black marble story panel, script headline */
+  .gong{background:
+    radial-gradient(700px 420px at 18% 20%,rgba(255,255,255,.07),transparent 65%),
+    linear-gradient(115deg,#0d0d0d 0,#000 55%,#111 100%);color:#fff}
+  .gong .wrap>.lion{color:#c9a227}
+  .gong h2{font-family:var(--script);font-weight:700;font-size:clamp(3.4rem,8vw,5.8rem)}
+  .gong h2 em{color:#e3c766}
+  .gong p{color:#d8d4c8}
+  .facts{border-top:1px solid rgba(255,255,255,.22)}
+  .facts b{color:#e3c766}
+  /* footer + checkout pill: black, square */
+  footer{background:#000;color:#b8b4a8}
+  .pill{background:#000;color:#fff;border:1.5px solid #c9a227;border-radius:0;
+    text-transform:uppercase;letter-spacing:.18em;font-size:.78rem;box-shadow:none}
+  .pill .c{background:#c9a227;color:#000;border-radius:0}
 </style>
 <script>document.documentElement.className='js'</script>
 </head>
